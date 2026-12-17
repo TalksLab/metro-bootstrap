@@ -36,9 +36,13 @@ jobs:
 
       # Trusted publishing requires npm >= 11.5.1
       - name: Update npm
-        run: npm install -g npm@latest
+        run: npm install -g npm@^11.5.1
+
+      # dist/ is committed and published as-is (the gulp build is currently broken)
+      - name: Verify dist
+        run: test -s dist/css/metro-bootstrap.css && test -s dist/css/metro-bootstrap.min.css
 
       - name: Release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx semantic-release@25
+        run: npx --yes semantic-release@26.0.2
