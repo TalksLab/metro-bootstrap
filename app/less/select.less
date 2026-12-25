@@ -1,0 +1,39 @@
+// Select boxes
+select.select,
+.select > select {
+  display: block;
+  width: 100%;
+  height: 34px;
+  padding: 4px 36px 4px 12px;
+  font-size: 14px;
+  color: #333;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23666' stroke-width='2' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  border: 2px solid #d9d9d9;
+  border-radius: 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+
+  &:hover {
+    border-color: @gray;
+  }
+
+  &:focus {
+    outline: 0;
+    border-color: @blue;
+  }
+
+  &:disabled {
+    background-color: #f2f2f2;
+    color: @gray;
+    cursor: not-allowed;
+  }
+
+  &::-ms-expand {
+    display: none;
+  }
+}
